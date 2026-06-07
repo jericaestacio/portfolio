@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jerica Estacio | ICT Portfolio & Resume</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================
+           1. THEME VARIABLES (Fun, Bright Pastels)
+           ========================================== */
+        :root[data-theme="light"] {
+            --bg: #f3f0ff;               /* Dreamy soft lavender background */
+            --bg-card: rgba(255, 255, 255, 0.85);
+            --border: #e0d7ff;
+            --text-main: #2d1b60;        /* Deep berry purple for high readability */
+            --text-muted: #6b58a6;
+            --primary: #ff5e97;          /* Pop Pink */
+            --secondary: #4ade80;        /* Bright Mint Green */
+            --accent: #6366f1;           /* Electric Indigo */
+            --gradient: linear-gradient(135deg, #ff5e97, #6366f1);
+            --widget-shadow: rgba(107, 88, 166, 0.1);
+            --btn-toggle-bg: #ffffff;
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #0b071e;               /* Deep cyber night */
+            --bg-card: rgba(23, 17, 46, 0.8);
+            --border: #2c1f5c;
+            --text-main: #f3efff;
+            --text-muted: #a395d3;
+            --primary: #ff76a9;
+            --secondary: #4ade80;
+            --accent: #818cf8;
+            --gradient: linear-gradient(135deg, #ff76a9, #818cf8);
+            --widget-shadow: rgba(0, 0, 0, 0.4);
+            --btn-toggle-bg: #1e1540;
+        }
+
+        /* ==========================================
+           2. BASE & ENERGETIC ENTRANCE ANIMATIONS
+           ========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+            transition: background-color 0.4s, color 0.4s;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.92); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .animate-pop {
+            animation: popIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* ==========================================
+           3. NAVBAR & VIBE TOGGLE
+           ========================================== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 8%;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(253, 251, 255, 0.75);
+            backdrop-filter: blur(16px);
+            border-bottom: 2px solid var(--border);
+            transition: background 0.4s;
+        }
+
+        [data-theme="dark"] .navbar {
+            background: rgba(11, 7, 30, 0.75);
+        }
+
+        .navbar .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .navbar .logo span {
+            color: var(--primary);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 700;
+            transition: color 0.2s, transform 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            display: inline-block;
+            transform: translateY(-2px);
+        }
+
+        .theme-toggle {
+            background: var(--btn-toggle-bg);
+            border: 2px solid var(--border);
+            padding: 0.6rem 1.2rem;
+            border-radius: 100px;
+            cursor: pointer;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 12px var(--widget-shadow);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.05) translateY(-2px);
+            border-color: var(--primary);
+        }
+
+        .theme-toggle svg {
+            transition: transform 0.4s ease;
+        }
+
+        .theme-toggle:hover svg {
+            transform: rotate(15deg);
+        }
+
+        /* ==========================================
+           4. HERO SECTION (CONTENT LEFT, PHOTO RIGHT)
+           ========================================== */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr; /* Content Left, Photo Right */
+            align-items: center;
+            gap: 4rem;
+            padding: 0 8%;
+            padding-top: 100px;
+        }
+
+        .hero-content {
+            z-index: 2;
+        }
+
+        .ict-badge {
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            padding: 0.6rem 1.2rem;
+            border-radius: 100px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 16px var(--widget-shadow);
+        }
+
+        .ict-badge .pulse-dot {
+            width: 10px;
+            height: 10px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.9); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.5; }
+            100% { transform: scale(0.9); opacity: 1; }
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 2.5rem;
+            letter-spacing: -1px;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 16px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid transparent;
+            text-align: center;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 8px 24px rgba(255, 94, 151, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(255, 94, 151, 0.5);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            border-color: var(--border);
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        /* ==========================================
+           5. HERO RIGHT SIDE - PROFILE PICTURE CANVAS
+           ========================================== */
+        .hero-canvas {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 500px;
+        }
+
+        .profile-wrapper {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            border-radius: 40px;
+            background: var(--gradient);
+            padding: 8px;
+            transform: rotate(-3deg);
+            box-shadow: 0 20px 40px var(--widget-shadow);
+            animation: frameFloat 6s ease-in-out infinite;
+            overflow: hidden;
+        }
+
+        .profile-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 32px;
+            display: block;
+        }
+
+        @keyframes frameFloat {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+        }
+
+        /* Floating Widgets */
+        .widget {
+            position: absolute;
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            padding: 0.8rem 1.2rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            box-shadow: 0 12px 28px var(--widget-shadow);
+            z-index: 5;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .widget:hover {
+            transform: scale(1.1) translateY(-5px) !important;
+            border-color: var(--primary);
+            background: var(--bg-card);
+        }
+
+        .w-magic {
+            top: 15%;
+            left: -10%;
+            animation: floatW4 5.5s ease-in-out infinite;
+        }
+
+        .w-code {
+            top: 10%;
+            right: 0%;
+            animation: floatW1 5s ease-in-out infinite;
+        }
+
+        .w-strand {
+            bottom: 15%;
+            left: -5%;
+            animation: floatW2 7s ease-in-out infinite;
+        }
+
+        .w-coffee {
+            bottom: 10%;
+            right: 5%;
+            animation: floatW3 6s ease-in-out infinite;
+        }
+
+        @keyframes floatW1 {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-15px) translateX(-8px); }
+        }
+
+        @keyframes floatW2 {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(12px) translateX(10px); }
+        }
+
+        @keyframes floatW3 {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-8px) scale(1.03); }
+        }
+
+        @keyframes floatW4 {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-10px) translateX(12px); }
+        }
+
+        /* ==========================================
+           6. ABOUT ME SECTION
+           ========================================== */
+        .about {
+            padding: 6rem 8%;
+            background: rgba(255, 255, 255, 0.3);
+            border-top: 2px solid var(--border);
+            border-bottom: 2px solid var(--border);
+        }
+
+        [data-theme="dark"] .about {
+            background: rgba(23, 17, 46, 0.2);
+        }
+
+        .about h2 {
+            font-size: 2.8rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text strong {
+            color: var(--text-main);
+        }
+
+        .resume-actions {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .detail-item {
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            padding: 1.2rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 16px var(--widget-shadow);
+        }
+
+        .detail-item h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            color: var(--accent);
+            margin-bottom: 0.3rem;
+        }
+
+        .detail-item p {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        /* ==========================================
+           6.5 HANDS-ON LAB EXPERIENCES SECTION
+           ========================================== */
+        .experience {
+            padding: 6rem 8%;
+            background: transparent;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .experience-container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+            align-items: flex-start;
+        }
+
+        .experience-image-column {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .experience-img-item {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 3px solid var(--border);
+            box-shadow: 0 12px 28px var(--widget-shadow);
+            aspect-ratio: 4 / 3;
+            width: 100%;
+        }
+
+        .experience-img-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .experience-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            padding: 2.5rem;
+            border-radius: 32px;
+            box-shadow: 0 16px 36px var(--widget-shadow);
+            position: sticky;
+            top: 100px;
+        }
+
+        .experience-card h2 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            text-align: left;
+            color: var(--text-main);
+        }
+
+        .experience-subtitle {
+            font-size: 1rem;
+            color: var(--primary);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .experience-text p {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin-bottom: 1.2rem;
+            line-height: 1.7;
+        }
+
+        .experience-highlight {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* ==========================================
+           8. SAY HELLO & SOCIAL CONNECTIVITY
+           ========================================== */
+        .contact {
+            padding: 4rem 8% 8rem;
+        }
+
+        .contact-card {
+            background: var(--gradient);
+            color: white;
+            padding: 4.5rem 2rem;
+            border-radius: 40px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(255, 94, 151, 0.2);
+        }
+
+        .contact-card h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card p {
+            margin-bottom: 2.5rem;
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        .btn-white:hover {
+            background: #fff0f5;
+            transform: translateY(-3px);
+        }
+
+        .social-row {
+            margin-top: 2.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .social-pill {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 0.6rem 1.4rem;
+            border-radius: 100px;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            backdrop-filter: blur(4px);
+            transition: all 0.3s ease;
+        }
+
+        .social-pill:hover {
+            background: white;
+            color: var(--accent);
+            transform: scale(1.05);
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-top: 2px solid var(--border);
+        }
+
+        /* ==========================================
+           9. RESPONSIVE MEDIA QUERIES
+           ========================================== */
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 4rem;
+                padding-top: 120px;
+            }
+            .hero-canvas { height: 420px; }
+            .cta-group { justify-content: center; }
+            .w-magic { left: 5%; }
+            .w-code { right: 10%; }
+            .w-strand { left: 10%; }
+
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .experience-container {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            .experience-card {
+                position: relative;
+                top: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar { padding: 1rem 5%; }
+            .nav-links { display: none; }
+            .hero h1 { font-size: 3.2rem; }
+            .cta-group { flex-direction: column; gap: 1rem; }
+            .details-grid { grid-template-columns: 1fr; }
+            .contact-card h2 { font-size: 2.2rem; }
+            .resume-actions { flex-direction: column; }
+            .experience-card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Jerica<span>⚡</span></div>
+        <div class="nav-right">
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About & Resume</a></li>
+                <li><a href="#experience">Lab Work</a></li>
+                <li><a href="#connect">Connect</a></li>
+            </ul>
+            
+            <button class="theme-toggle" id="themeToggle">
+                <svg id="themeIcon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                <span id="toggleText">Switch Vibe</span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="animate-pop">
+        
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <div class="ict-badge">
+                    <span class="pulse-dot"></span> Incoming Grade 12 // TVL Track
+                </div>
+                <h1>SHS ICT Student.</h1>
+                <div class="cta-group">
+                    <a href="#about" class="btn btn-primary">View Digital Resume</a>
+                    <a href="mailto:estaciojerica0@gmail.com" class="btn btn-secondary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        Email Me
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-canvas">
+                <div class="profile-wrapper">
+                    <img src="images/6077a95c-55f4-4a7b-8bd6-0b3187bf1e86 (1).jpg" alt="Jerica Estacio">
+                </div>
+                <div class="widget w-magic">
+                    <span>✨</span> A.T.P student
+                </div>
+                <div class="widget w-code">
+                    <span>👩‍💻</span> &lt;HTML / CSS / JS&gt;
+                </div>
+                <div class="widget w-strand">
+                    <span>⚙️</span> ICT Specialized
+                </div>
+                <div class="widget w-coffee">
+                    <span>🍵</span> Powered by Matcha Latte
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <h2>Behind the Code 🌸</h2>
+            <div class="about-container">
+                <div class="about-text">
+                    <p>Hi! I'm <strong>Jerica Estacio</strong>. As a Senior High School student specialized inside the <strong>Information and Communications Technology (ICT) track</strong>, I focus on transforming clean, logical principles into functional interfaces.</p>
+                    <p>I love building beautiful visual layers, wireframes, and exploring database layouts. I am currently gearing up for my final academic year before graduation!</p>
+                    
+                    <div class="resume-actions">
+                        <a href="https://canva.link/wh6jvjhj7gjmvms" target="_blank" class="btn btn-primary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            View Resume on Canva
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <h4>Education Track</h4>
+                        <p>Senior High School (TVL - ICT)</p>
+                    </div>
+                    <div class="detail-item">
+                        <h4>Graduation Target</h4>
+                        <p>Batch 2027</p>
+                    </div>
+                    <div class="detail-item">
+                        <h4>Core Focus</h4>
+                        <p>Web Development, App Prototyping, Modern Design Grids</p>
+                    </div>
+                    <div class="detail-item">
+                        <h4>Age & Level</h4>
+                        <p>17 Years Old / Incoming Grade 12</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="experience">
+            <div class="experience-container">
+                
+                <div class="experience-image-column">
+                    <div class="experience-img-item">
+                        <img src="images/33a22122-07f7-416c-81f0-134af4e01177.jpg" alt="Disassembling System Unit - Group 3">
+                    </div>
+                    <div class="experience-img-item">
+                        <img src="images/received_1685227219272641.jpeg" alt="Assembling Hardware Components">
+                    </div>
+                    <div class="experience-img-item">
+                        <img src="images/ab68c558-f123-436f-aedb-0d92f4de8909.jpg" alt="Testing System Fan Functionality">
+                    </div>
+                </div>
+                
+                <div class="experience-card">
+                    <h2>System Unit Hands-On: Group 3 🛠️</h2>
+                    <span class="experience-subtitle">Hardware Lab Reflection</span>
+                    
+                    <div class="experience-text">
+                        <p>Reflecting on our time tackling the challenge of <strong>disassembling and assembling a system unit</strong> as <span class="experience-highlight">Group 3</span>. It was a true test of our teamwork, focus, and technical endurance.</p>
+                        
+                        <p>Our goal, set by our trainer <strong>Kuya Winston</strong>, was straight to the point: break down the system unit entirely, piece it back together perfectly, and test it. The ultimate defining moment of our success relied on one key factor—checking if the <strong>system fan was working cleanly</strong> before declaring our task complete.</p>
+                        
+                        <p>We did run into a bit of trouble along the way, but after careful inspection, Kuya Winston helped us narrow it down to just one remaining problem. Thanks to our collective <span class="experience-highlight">patience and swift coordination</span>, we pinpointed the issue and fixed it immediately! Watching that fan spin up successfully was the perfect reward for our hard work.</p>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+
+        <section id="connect" class="contact">
+            <div class="contact-card">
+                <h2>Let's connect our networks!</h2>
+                <p>Always down for collaborative school coding sessions, hackathons, or discussing interface layout designs.</p>
+                
+                <a href="mailto:estaciojerica0@gmail.com" class="btn btn-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    Email Me Directly
+                </a>
+
+                <div class="social-row">
+                    <a href="https://www.facebook.com/share/18XTHKRxCT/" target="_blank" class="social-pill">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                        Facebook: Jerica Estacio
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Jerica Estacio. SHS Batch 2027. Built with logic, styles, and coffee.</p>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlElement = document.documentElement;
+        const themeIcon = document.getElementById('themeIcon');
+        const toggleText = document.getElementById('toggleText');
+
+        const moonSvg = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
+        const sunSvg = `<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>`;
+
+        const currentSelectedTheme = localStorage.getItem('theme') || 'light';
+        htmlElement.setAttribute('data-theme', currentSelectedTheme);
+        updateToggleState(currentSelectedTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const systemActiveTheme = htmlElement.getAttribute('data-theme');
+            const alternativeTheme = systemActiveTheme === 'dark' ? 'light' : 'dark';
+            
+            htmlElement.setAttribute('data-theme', alternativeTheme);
+            localStorage.setItem('theme', alternativeTheme);
+            updateToggleState(alternativeTheme);
+        });
+
+        function updateToggleState(theme) {
+            if (theme === 'dark') {
+                themeIcon.innerHTML = sunSvg;
+                toggleText.innerText = "Light Vibe";
+            } else {
+                themeIcon.innerHTML = moonSvg;
+                toggleText.innerText = "Dark Vibe";
+            }
+        }
+    </script>
+</body>
+</html>
